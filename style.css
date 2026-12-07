@@ -1,0 +1,19 @@
+:root { --ink:#16202b; --muted:#5b6772; --line:#e3e7eb; --accent:#1f6feb; --bg:#ffffff; }
+@media (prefers-color-scheme: dark) { :root { --ink:#e8edf2; --muted:#9aa6b2; --line:#2a333c; --accent:#6ea8ff; --bg:#0f1418; } }
+* { box-sizing: border-box; }
+body { margin:0; font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+main { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
+header { display:flex; align-items:center; gap:14px; margin-bottom: 32px; }
+header img { width:48px; height:48px; border-radius:12px; }
+header a { color:inherit; text-decoration:none; font-weight:600; font-size:20px; }
+h1 { font-size: 32px; line-height:1.2; margin: 0 0 12px; }
+h2 { font-size: 20px; margin: 32px 0 8px; }
+p, li { color: var(--ink); }
+.lede { font-size: 19px; color: var(--muted); }
+.muted { color: var(--muted); font-size: 14px; }
+ul { padding-left: 20px; }
+a { color: var(--accent); }
+.points { display:grid; gap:16px; margin: 28px 0; padding:0; list-style:none; }
+.points li { border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+.points b { display:block; margin-bottom:4px; }
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); }
