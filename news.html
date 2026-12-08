@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NexWeal announcements</title>
+  <meta name="theme-color" content="#0d1b33">
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top legal-top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="logo.png" alt="">NexWeal</a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="./#features">Features</a>
+      <a href="./#privacy">Privacy</a>
+      <a href="./#faq">FAQ</a>
+      <a href="news.html">News</a>
+      <a class="btn small" href="mailto:soldev.support@gmail.com">Email us</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="legal">
+  <div class="wrap">
+  <h1>Announcements</h1>
+  <p class="muted">Updates and news about NexWeal.</p>
+  <div id="posts" class="posts" aria-live="polite"><p class="muted">Loading…</p></div>
+  <noscript><p>Turn on JavaScript to see the announcements.</p></noscript>
+  </div>
+<script>
+(function () {
+  var box = document.getElementById('posts');
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  fetch('news.json', { cache: 'no-cache' })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      box.textContent = '';
+      var posts = data.posts || [];
+      if (!posts.length) { box.appendChild(el('p', 'muted', 'No announcements yet.')); return; }
+      posts.forEach(function (p) {
+        var a = el('article', 'post');
+        a.id = p.id;
+        var d = new Date(p.date + 'T00:00:00');
+        a.appendChild(el('time', 'muted', d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })));
+        a.appendChild(el('h2', null, p.title));
+        String(p.body).split('\n\n').forEach(function (para) { a.appendChild(el('p', null, para)); });
+        box.appendChild(a);
+      });
+    })
+    .catch(function () { box.textContent = ''; box.appendChild(el('p', 'muted', 'Couldn\'t load the announcements. Try again later.')); });
+})();
+</script>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 SolDev · Independent Developer</span>
+    <nav aria-label="Footer">
+      <a href="./">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:soldev.support@gmail.com">soldev.support@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
