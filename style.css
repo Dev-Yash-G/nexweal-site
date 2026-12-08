@@ -276,3 +276,14 @@ footer a:hover { color: var(--teal); }
   .phone { transform: none; }
 }
 .btn[hidden] { display: none; }
+
+/* Pricing */
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 860px; }
+@media (max-width: 720px) { .plans { grid-template-columns: 1fr; } }
+.plan { position: relative; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.plan:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.plan p { color: var(--muted); }
+.plan .price { font-size: 30px; font-weight: 750; letter-spacing: -.02em; margin-bottom: 8px; }
+.plan .price small { font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.plan.pro { border-color: rgba(18,165,138,.45); background: radial-gradient(500px 200px at 100% 0%, rgba(44,196,167,.12), transparent 70%), var(--bg); box-shadow: var(--shadow); }
+.plan .tag { position: absolute; top: 18px; right: 18px; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; color: #fff; background: linear-gradient(135deg, var(--teal), var(--teal-2)); }
